@@ -1,0 +1,26 @@
+{
+  "domain": "podoficha.com.br",
+  "username": "u994201089",
+  "order_id": 51621161,
+  "type": "php",
+  "php_version": "8.3",
+  "server_ip": "212.85.3.236",
+  "database": {
+    "name": "u994201089_podoficha",
+    "user": "u994201089_podoficha",
+    "host_on_server": "localhost"
+  },
+  "private_dir": "/home/u994201089/domains/podoficha.com.br/podoficha-private",
+  "env_file": "/home/u994201089/domains/podoficha.com.br/podoficha-private/.env",
+  "storage_path": "/home/u994201089/domains/podoficha.com.br/podoficha-private/storage",
+  "deploy": {
+    "method": "files-only: upload site.zip (TUS) + hosting_websites_deploy-static-site-archive (POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy)",
+    "rules": [
+      "Atualizações: SOMENTE arquivos. Nunca usar auto-instalador, WordPress/headless setup ou qualquer fluxo que crie/recrie banco.",
+      "O deploy .zip APAGA tudo dentro de public_html; por isso .env e fotos ficam em podoficha-private (fora da public_html).",
+      "Migrações do banco rodam SEPARADAMENTE e só depois de conferir backup; nunca como parte do deploy.",
+      "Nunca incluir config/.env nem dados no .zip."
+    ],
+    "verified_2026_12_09": "redeploy do .zip testado com banco já populado: banco e podoficha-private/.env intactos"
+  }
+}

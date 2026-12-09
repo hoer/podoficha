@@ -186,6 +186,31 @@ node tests/e2e/screenshots.js      # (opcional) prints com Chrome headless — r
 
 Atualizações: `git pull && composer install --no-dev -o && bin/cake migrations migrate && bin/cake cache clear_all`.
 
+## Produção atual (podoficha.com.br) — como atualizar com segurança
+
+Configuração em `.hostinger/site.json`. Resumo:
+
+- Site **vazio** (sem auto-instalador) na conta Hostinger `u994201089`, PHP 8.3, app inteiro dentro da
+  `public_html` (o `.htaccess` da raiz manda tudo para `webroot/`).
+- Banco `u994201089_podoficha` (usuário `u994201089_podoficha`, host `localhost` no servidor).
+- **Fora da `public_html`**, em `~/domains/podoficha.com.br/podoficha-private/`:
+  - `.env` de produção (o `config/bootstrap.php` procura primeiro ali, depois `config/.env`);
+  - `storage/` com fotos e assinaturas (`STORAGE_PATH`).
+
+**Regras para atualizar (importante):**
+
+1. **Deploy só de arquivos.** Gere o pacote (cópia limpa do git + `composer install --no-dev -o` +
+   `config/app_local.production.php` copiado como `config/app_local.php`), compacte em `.zip` **sem** `config/.env`,
+   envie como `site.zip` e use o deploy de arquivo estático da Hostinger
+   (`hosting_websites_deploy-static-site-archive`). Esse deploy **apaga e recria a `public_html`**, mas não mexe
+   no banco nem em `podoficha-private/` (testado em 09/12/2026).
+2. **Nunca** usar auto-instalador, instalação de WordPress, tipos "headless" ou qualquer fluxo da Hostinger que
+   crie/recrie banco de dados — eles já apagaram bancos em atualizações.
+3. **Migrações rodam separadas do deploy**, depois de um backup do banco: `bin/cake migrations migrate` via SSH no
+   servidor, ou (sem SSH) aplicando o SQL gerado das migrações com um script de uso único protegido por token que se
+   apaga no final. Nunca apagar/recriar tabelas existentes.
+4. Faça backup do banco **e** de `podoficha-private/storage/` regularmente.
+
 ## Estrutura principal
 
 ```

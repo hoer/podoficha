@@ -66,8 +66,20 @@ require CAKE . 'functions.php';
  * security risks. See https://github.com/josegonzalez/php-dotenv#general-security-information
  * for more information for recommended practices.
 */
-if (!env('APP_NAME') && file_exists(CONFIG . '.env')) {
-    $dotenv = new \josegonzalez\Dotenv\Loader([CONFIG . '.env']);
+/*
+ * Podoficha: em produção (Hostinger) o .env fica FORA da public_html, em
+ * <pasta do domínio>/podoficha-private/.env, porque o deploy por arquivo .zip
+ * apaga tudo dentro da public_html. Se não existir, usa config/.env (desenvolvimento).
+ */
+$envFile = null;
+foreach ([dirname(ROOT) . DS . 'podoficha-private' . DS . '.env', CONFIG . '.env'] as $candidate) {
+    if (is_file($candidate) && is_readable($candidate)) {
+        $envFile = $candidate;
+        break;
+    }
+}
+if (!env('APP_NAME') && $envFile !== null) {
+    $dotenv = new \josegonzalez\Dotenv\Loader([$envFile]);
     $dotenv->parse()
         ->putenv()
         ->toEnv()
