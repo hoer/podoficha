@@ -1,0 +1,13 @@
+{
+  "name": "podoficha",
+  "private": true,
+  "description": "Somente para compilar o CSS (Tailwind). Node NÃO é necessário em produção.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./resources/css/app.css -o ./webroot/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./resources/css/app.css -o ./webroot/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

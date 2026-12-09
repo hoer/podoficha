@@ -1,15 +1,8 @@
 <?php
-/**
- * @var \App\View\AppView $this
- * @var array $params
- * @var string $message
- */
-$class = 'message';
-if (!empty($params['class'])) {
-    $class .= ' ' . $params['class'];
-}
+/** @var string $message */
+$class = 'bg-slate-100 text-slate-800 border-slate-300';
 if (!isset($params['escape']) || $params['escape'] !== false) {
     $message = h($message);
 }
 ?>
-<div class="<?= h($class) ?>" onclick="this.classList.add('hidden');"><?= $message ?></div>
+<div class="mb-4 rounded-2xl border-2 px-5 py-4 text-lg font-medium <?= $class ?>" role="status"><?= $message ?></div>

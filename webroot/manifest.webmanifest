@@ -1,0 +1,16 @@
+{
+  "name": "Podoficha",
+  "short_name": "Podoficha",
+  "description": "Fichas de anamnese para podologia",
+  "lang": "pt-BR",
+  "start_url": "./anamnese",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eefbf7",
+  "theme_color": "#138372",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

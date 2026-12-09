@@ -1,96 +1,67 @@
 <?php
-/**
- * Routes configuration.
- *
- * In this file, you set up routes to your controllers and their actions.
- * Routes are very important mechanism that allows you to freely connect
- * different URLs to chosen controllers and their actions (functions).
- *
- * It's loaded within the context of `Application::routes()` method which
- * receives a `RouteBuilder` instance `$routes` as method argument.
- *
- * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
- * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- *
- * Licensed under The MIT License
- * For full copyright and license information, please see the LICENSE.txt
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright     Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- * @link          https://cakephp.org CakePHP(tm) Project
- * @license       https://opensource.org/licenses/mit-license.php MIT License
- */
+declare(strict_types=1);
 
 use Cake\Routing\Route\DashedRoute;
 use Cake\Routing\RouteBuilder;
 
 /*
- * This file is loaded in the context of the `Application` class.
- * So you can use `$this` to reference the application class instance
- * if required.
+ * Rotas do Podoficha
+ *
+ * /            -> formulário de login (sem landing page por enquanto)
+ * /sair        -> logout
+ * /dashboard   -> painel do super admin (prefixo Admin)
+ * /anamnese    -> painel da podóloga (prefixo Anamnese)
  */
 return function (RouteBuilder $routes): void {
-    /*
-     * The default class to use for all routes
-     *
-     * The following route classes are supplied with CakePHP and are appropriate
-     * to set as the default:
-     *
-     * - Route
-     * - InflectedRoute
-     * - DashedRoute
-     *
-     * If no call is made to `Router::defaultRouteClass()`, the class used is
-     * `Route` (`Cake\Routing\Route\Route`)
-     *
-     * Note that `Route` does not do any inflections on URLs which will result in
-     * inconsistently cased URLs when used with `{plugin}`, `{controller}` and
-     * `{action}` markers.
-     */
     $routes->setRouteClass(DashedRoute::class);
 
     $routes->scope('/', function (RouteBuilder $builder): void {
-        /*
-         * Here, we are connecting '/' (base path) to a controller called 'Pages',
-         * its action called 'display', and we pass a param to select the view file
-         * to use (in this case, templates/Pages/home.php)...
-         */
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
-
-        /*
-         * ...and connect the rest of 'Pages' controller's URLs.
-         */
-        $builder->connect('/pages/*', 'Pages::display');
-
-        /*
-         * Connect catchall routes for all controllers.
-         *
-         * The `fallbacks` method is a shortcut for
-         *
-         * ```
-         * $builder->connect('/{controller}', ['action' => 'index']);
-         * $builder->connect('/{controller}/{action}/*', []);
-         * ```
-         *
-         * It is NOT recommended to use fallback routes after your initial prototyping phase!
-         * See https://book.cakephp.org/5/en/development/routing.html#fallbacks-method for more information
-         */
-        $builder->fallbacks();
+        $builder->connect('/', ['controller' => 'Users', 'action' => 'login']);
+        $builder->connect('/sair', ['controller' => 'Users', 'action' => 'logout']);
     });
 
-    /*
-     * If you need a different set of middleware or none at all,
-     * open new scope and define routes there.
-     *
-     * ```
-     * $routes->scope('/api', function (RouteBuilder $builder): void {
-     *     // No $builder->applyMiddleware() here.
-     *
-     *     // Parse specified extensions from URLs
-     *     // $builder->setExtensions(['json', 'xml']);
-     *
-     *     // Connect API actions here.
-     * });
-     * ```
-     */
+    $routes->prefix('Admin', ['path' => '/dashboard'], function (RouteBuilder $builder): void {
+        $builder->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
+        $builder->connect('/consultorios', ['controller' => 'Tenants', 'action' => 'index']);
+        $builder->connect('/consultorios/novo', ['controller' => 'Tenants', 'action' => 'add']);
+        $builder->connect('/consultorios/{id}', ['controller' => 'Tenants', 'action' => 'view'], ['pass' => ['id'], 'id' => '\d+']);
+        $builder->connect('/consultorios/{id}/editar', ['controller' => 'Tenants', 'action' => 'edit'], ['pass' => ['id'], 'id' => '\d+']);
+        $builder->connect('/consultorios/{id}/ativar', ['controller' => 'Tenants', 'action' => 'toggle'], ['pass' => ['id'], 'id' => '\d+']);
+        $builder->connect('/usuarios', ['controller' => 'Users', 'action' => 'index']);
+        $builder->connect('/usuarios/novo/*', ['controller' => 'Users', 'action' => 'add']);
+        $builder->connect('/usuarios/{id}/editar', ['controller' => 'Users', 'action' => 'edit'], ['pass' => ['id'], 'id' => '\d+']);
+        $builder->connect('/usuarios/{id}/ativar', ['controller' => 'Users', 'action' => 'toggle'], ['pass' => ['id'], 'id' => '\d+']);
+        $builder->connect('/usuarios/{id}/senha', ['controller' => 'Users', 'action' => 'resetPassword'], ['pass' => ['id'], 'id' => '\d+']);
+    });
+
+    $routes->prefix('Anamnese', ['path' => '/anamnese'], function (RouteBuilder $builder): void {
+        $id = ['pass' => ['id'], 'id' => '\d+'];
+        $builder->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
+        $builder->connect('/minha-conta', ['controller' => 'Account', 'action' => 'index']);
+
+        $builder->connect('/clientes', ['controller' => 'Clients', 'action' => 'index']);
+        $builder->connect('/clientes/novo', ['controller' => 'Clients', 'action' => 'add']);
+        $builder->connect('/clientes/{id}', ['controller' => 'Clients', 'action' => 'view'], $id);
+        $builder->connect('/clientes/{id}/editar', ['controller' => 'Clients', 'action' => 'edit'], $id);
+        $builder->connect('/clientes/{id}/apagar', ['controller' => 'Clients', 'action' => 'delete'], $id);
+
+        $builder->connect('/clientes/{id}/nova-ficha', ['controller' => 'Anamneses', 'action' => 'add'], $id);
+        $builder->connect('/fichas/{id}', ['controller' => 'Anamneses', 'action' => 'view'], $id);
+        $builder->connect('/fichas/{id}/etapa/{number}', ['controller' => 'Anamneses', 'action' => 'step'], ['pass' => ['id', 'number'], 'id' => '\d+', 'number' => '\d+']);
+        $builder->connect('/fichas/{id}/imprimir', ['controller' => 'Anamneses', 'action' => 'print'], $id);
+        $builder->connect('/fichas/{id}/apagar', ['controller' => 'Anamneses', 'action' => 'delete'], $id);
+
+        $builder->connect('/clientes/{id}/novo-atendimento', ['controller' => 'Appointments', 'action' => 'add'], $id);
+        $builder->connect('/atendimentos/{id}/editar', ['controller' => 'Appointments', 'action' => 'edit'], $id);
+        $builder->connect('/atendimentos/{id}/apagar', ['controller' => 'Appointments', 'action' => 'delete'], $id);
+
+        $builder->connect('/clientes/{id}/fotos/nova', ['controller' => 'Photos', 'action' => 'add'], $id);
+        $builder->connect('/fotos/{id}', ['controller' => 'Photos', 'action' => 'view'], $id);
+        $builder->connect('/fotos/{id}/arquivo', ['controller' => 'Photos', 'action' => 'file'], $id);
+        $builder->connect('/fotos/{id}/apagar', ['controller' => 'Photos', 'action' => 'delete'], $id);
+
+        $builder->connect('/clientes/{id}/termo', ['controller' => 'Consents', 'action' => 'add'], $id);
+        $builder->connect('/termos/{id}', ['controller' => 'Consents', 'action' => 'view'], $id);
+        $builder->connect('/termos/{id}/assinatura', ['controller' => 'Consents', 'action' => 'signature'], $id);
+    });
 };

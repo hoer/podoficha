@@ -49,11 +49,19 @@ return [
      *   `plugins`, `templates`, `locales` subkeys, which allow the definition of
      *   paths for plugins, view templates and locale files respectively.
      */
+    /*
+     * Podoficha: pasta privada (fora do webroot) para fotos e assinaturas.
+     * Vazio = <raiz do app>/storage
+     */
+    'Storage' => [
+        'path' => env('STORAGE_PATH', ''),
+    ],
+
     'App' => [
         'namespace' => 'App',
         'encoding' => env('APP_ENCODING', 'UTF-8'),
-        'defaultLocale' => env('APP_DEFAULT_LOCALE', 'en_US'),
-        'defaultTimezone' => env('APP_DEFAULT_TIMEZONE', 'UTC'),
+        'defaultLocale' => env('APP_DEFAULT_LOCALE', 'pt_BR'),
+        'defaultTimezone' => env('APP_DEFAULT_TIMEZONE', 'America/Sao_Paulo'),
         'base' => false,
         'dir' => 'src',
         'webroot' => 'webroot',
@@ -418,6 +426,12 @@ return [
      */
     'Session' => [
         'defaults' => 'php',
+        'cookie' => 'PODOFICHA',
+        'timeout' => 480, // minutos (8 horas, um dia de atendimento)
+        'ini' => [
+            'session.cookie_httponly' => true,
+            'session.cookie_samesite' => 'Lax',
+        ],
     ],
 
     /**

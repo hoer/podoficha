@@ -39,7 +39,7 @@ return [
      */
     'Datasources' => [
         'default' => [
-            'host' => 'localhost',
+            'host' => env('DB_HOST', 'localhost'),
             /*
              * CakePHP will use the default DB port based on the driver selected
              * MySQL on MAMP uses port 8889, MAMP users will want to uncomment
@@ -47,10 +47,12 @@ return [
              */
             //'port' => 'non_standard_port_number',
 
-            'username' => 'my_app',
-            'password' => 'secret',
+            'username' => env('DB_USER', 'my_app'),
+            'password' => env('DB_PASS', 'secret'),
 
-            'database' => 'my_app',
+            'database' => env('DB_NAME', 'my_app'),
+            'encoding' => 'utf8mb4',
+            'timezone' => 'UTC',
             /*
              * If not using the default 'public' schema with the PostgreSQL driver
              * set it here.
@@ -67,13 +69,15 @@ return [
          * The test connection is used during the test suite.
          */
         'test' => [
-            'host' => 'localhost',
+            'host' => env('DB_TEST_HOST', env('DB_HOST', 'localhost')),
             //'port' => 'non_standard_port_number',
-            'username' => 'my_app',
-            'password' => 'secret',
-            'database' => 'test_myapp',
+            'username' => env('DB_TEST_USER', env('DB_USER', 'my_app')),
+            'password' => env('DB_TEST_PASS', env('DB_PASS', 'secret')),
+            'database' => env('DB_TEST_NAME', 'test_myapp'),
+            'encoding' => 'utf8mb4',
+            'timezone' => 'UTC',
             //'schema' => 'myapp',
-            'url' => env('DATABASE_TEST_URL', 'sqlite://127.0.0.1/tmp/tests.sqlite'),
+            'url' => env('DATABASE_TEST_URL', null),
         ],
     ],
 

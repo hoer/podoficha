@@ -29,8 +29,6 @@ if (Configure::read('debug')) :
     $this->end();
 endif;
 ?>
-<h2><?= __d('cake', 'An Internal Error Has Occurred.') ?></h2>
-<p class="error">
-    <strong><?= __d('cake', 'Error') ?>: </strong>
-    <?= h($message) ?>
-</p>
+<div class="text-6xl font-black text-brand-600">Ops!</div>
+<h1 class="mt-3 text-2xl font-bold">Aconteceu um erro inesperado</h1>
+<p class="mt-3 text-lg text-slate-600">Tente de novo em alguns instantes. Se continuar, fale com o suporte.</p>
