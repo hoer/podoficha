@@ -7,7 +7,7 @@
  * @var \App\Model\Entity\Client $client
  * @var array<int, string> $procedures
  */
-$current = array_map('trim', explode(';', (string)$appointment->procedure));
+$current = array_map('trim', explode(';', (string)$appointment->procedure_name));
 $others = array_values(array_diff(array_filter($current), $procedures));
 $dateValue = $appointment->date instanceof \Cake\I18n\Date ? $appointment->date->format('Y-m-d') : (string)$appointment->date;
 ?>
@@ -15,7 +15,7 @@ $dateValue = $appointment->date instanceof \Cake\I18n\Date ? $appointment->date-
 <div class="card">
     <?= $this->Form->control('date', ['label' => 'Data do atendimento', 'type' => 'date', 'value' => $dateValue]) ?>
 
-    <fieldset class="field <?= $appointment->getError('procedure') ? 'error' : '' ?>">
+    <fieldset class="field <?= $appointment->getError('procedure_name') ? 'error' : '' ?>">
         <legend class="field-label">O que foi feito?</legend>
         <p class="help -mt-1 mb-3">Toque em um ou mais.</p>
         <div class="flex flex-wrap gap-2">
@@ -25,8 +25,8 @@ $dateValue = $appointment->date instanceof \Cake\I18n\Date ? $appointment->date-
         </div>
         <label for="procedure-other" class="field-label mt-4 text-base">Outro procedimento</label>
         <input id="procedure-other" type="text" name="procedure_other" value="<?= h(implode('; ', $others)) ?>" class="input" placeholder="Escreva aqui se não estiver na lista">
-        <?php if ($appointment->getError('procedure')) : ?>
-            <p class="error-message"><?= h(current($appointment->getError('procedure'))) ?></p>
+        <?php if ($appointment->getError('procedure_name')) : ?>
+            <p class="error-message"><?= h(current($appointment->getError('procedure_name'))) ?></p>
         <?php endif; ?>
     </fieldset>
 

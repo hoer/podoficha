@@ -76,7 +76,7 @@ class InitialSchema extends BaseMigration
             ->addColumn('client_id', 'integer', [])
             ->addColumn('user_id', 'integer', ['null' => true])
             ->addColumn('date', 'date')
-            ->addColumn('procedure', 'string', ['limit' => 255])
+            ->addColumn('procedure_name', 'string', ['limit' => 255])
             ->addColumn('notes', 'text', ['null' => true])
             ->addColumn('created', 'datetime', ['null' => true])
             ->addColumn('modified', 'datetime', ['null' => true])

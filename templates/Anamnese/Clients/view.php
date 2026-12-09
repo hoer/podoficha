@@ -122,7 +122,7 @@ $base = '/anamnese/clientes/' . $client->id;
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-base font-semibold text-brand-700"><?= $this->Fmt->relativeDay($ap->date) ?></p>
-                                <p class="text-lg font-semibold"><?= h($ap->procedure) ?></p>
+                                <p class="text-lg font-semibold"><?= h($ap->procedure_name) ?></p>
                             </div>
                             <a href="<?= $this->Url->build('/anamnese/atendimentos/' . $ap->id . '/editar') ?>" class="btn-ghost btn-sm" aria-label="Editar atendimento"><?= $this->element('icon', ['name' => 'pen', 'class' => 'w-5 h-5']) ?></a>
                         </div>

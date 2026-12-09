@@ -46,10 +46,10 @@ class AppointmentsTable extends Table
             ->requirePresence('date', 'create', 'Informe a data.')
             ->date('date', ['ymd'], 'Data inválida.')
             ->notEmptyDate('date', 'Informe a data.')
-            ->scalar('procedure')
-            ->maxLength('procedure', 255)
-            ->requirePresence('procedure', 'create', 'Escolha ou escreva o procedimento.')
-            ->notEmptyString('procedure', 'Escolha ou escreva o procedimento.')
+            ->scalar('procedure_name')
+            ->maxLength('procedure_name', 255)
+            ->requirePresence('procedure_name', 'create', 'Escolha ou escreva o procedimento.')
+            ->notEmptyString('procedure_name', 'Escolha ou escreva o procedimento.')
             ->allowEmptyString('notes');
     }
 

@@ -10,7 +10,7 @@ class Appointment extends Entity
     protected array $_accessible = [
         'client_id' => true,
         'date' => true,
-        'procedure' => true,
+        'procedure_name' => true,
         'notes' => true,
     ];
 }

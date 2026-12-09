@@ -240,3 +240,6 @@ ServerRequest::addDetector('tablet', function ($request) {
  * Podoficha: plural irregular usado pela tabela de fichas de anamnese.
  */
 \Cake\Utility\Inflector::rules('irregular', ['anamnesis' => 'anamneses']);
+
+// Podoficha: JSON das fichas gravado com acentos legíveis.
+\Cake\Database\TypeFactory::build('json')->setEncodingOptions(JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

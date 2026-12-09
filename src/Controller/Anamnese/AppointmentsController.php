@@ -86,7 +86,7 @@ class AppointmentsController extends AppController
             $list[] = $other;
         }
         if ($list) {
-            $data['procedure'] = mb_substr(implode('; ', $list), 0, 255);
+            $data['procedure_name'] = mb_substr(implode('; ', $list), 0, 255);
         }
         unset($data['procedures'], $data['procedure_other'], $data['photos']);
 

@@ -31,7 +31,7 @@ $greeting = $hour < 12 ? 'Bom dia' : ($hour < 18 ? 'Boa tarde' : 'Boa noite');
             <a href="<?= $this->Url->build('/anamnese/clientes/' . $a->client_id) ?>" class="flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
                 <span>
                     <span class="block text-lg font-semibold"><?= h($a->client->name) ?></span>
-                    <span class="block text-base text-slate-600"><?= h($a->procedure) ?></span>
+                    <span class="block text-base text-slate-600"><?= h($a->procedure_name) ?></span>
                 </span>
                 <?= $this->element('icon', ['name' => 'next', 'class' => 'w-6 h-6 text-slate-400']) ?>
             </a>
