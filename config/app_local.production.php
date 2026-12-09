@@ -8,6 +8,11 @@ use function Cake\Core\env;
 
 return [
     'debug' => filter_var(env('DEBUG', false), FILTER_VALIDATE_BOOLEAN),
+    // Domínio temporário da Hostinger (além de APP_FULL_BASE_URL=https://podoficha.com.br).
+    // APP_ALLOWED_HOSTS no .env privado, se definido, substitui este valor.
+    'App' => [
+        'allowedHosts' => env('APP_ALLOWED_HOSTS', 'sterling-seashell-camel-37.hostingersite.com'),
+    ],
     'Security' => [
         'salt' => env('SECURITY_SALT'),
     ],

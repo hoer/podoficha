@@ -3,6 +3,8 @@
   "username": "u994201089",
   "order_id": 51621161,
   "type": "php",
+  "temporary_domain": "sterling-seashell-camel-37.hostingersite.com",
+  "allowed_hosts": ["sterling-seashell-camel-37.hostingersite.com"],
   "php_version": "8.3",
   "server_ip": "212.85.3.236",
   "database": {

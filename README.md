@@ -197,6 +197,11 @@ Configuração em `.hostinger/site.json`. Resumo:
   - `.env` de produção (o `config/bootstrap.php` procura primeiro ali, depois `config/.env`);
   - `storage/` com fotos e assinaturas (`STORAGE_PATH`).
 
+- Domínio temporário da Hostinger: `https://sterling-seashell-camel-37.hostingersite.com/` (funciona por HTTPS;
+  o HTTP dá 500 no proxy da Hostinger). Ele está liberado em `config/app_local.production.php`
+  (`App.allowedHosts`, sobrescrevível por `APP_ALLOWED_HOSTS`) e o `HostHeaderMiddleware` faz os
+  redirecionamentos ficarem nesse mesmo domínio. Quando não for mais necessário, remova-o da lista.
+
 **Regras para atualizar (importante):**
 
 1. **Deploy só de arquivos.** Gere o pacote (cópia limpa do git + `composer install --no-dev -o` +

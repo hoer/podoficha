@@ -99,4 +99,26 @@ class UsersControllerTest extends AppIntegrationTestCase
         $this->get('/anamnese/clientes/1');
         $this->assertRedirect('/dashboard');
     }
+
+    public function testAdminLoginOnTemporaryDomainStaysOnThatDomain(): void
+    {
+        $temp = 'sterling-seashell-camel-37.hostingersite.com';
+        \Cake\Core\Configure::write('debug', false);
+        \Cake\Core\Configure::write('App.fullBaseUrl', 'https://podoficha.com.br');
+        \Cake\Core\Configure::write('App.allowedHosts', $temp);
+        \Cake\Routing\Router::fullBaseUrl('https://podoficha.com.br');
+        $this->configRequest(['environment' => ['HTTP_HOST' => $temp, 'HTTPS' => 'on', 'SERVER_PORT' => 443]]);
+        $this->post('/', ['email' => 'admin@test.com', 'password' => 'senha1234']);
+        $this->assertRedirect('https://' . $temp . '/dashboard');
+    }
+
+    public function testUnknownHostIsRejectedInProduction(): void
+    {
+        \Cake\Core\Configure::write('debug', false);
+        \Cake\Core\Configure::write('App.fullBaseUrl', 'https://podoficha.com.br');
+        \Cake\Core\Configure::write('App.allowedHosts', 'sterling-seashell-camel-37.hostingersite.com');
+        $this->configRequest(['environment' => ['HTTP_HOST' => 'evil.example.com']]);
+        $this->get('/');
+        $this->assertResponseCode(400);
+    }
 }

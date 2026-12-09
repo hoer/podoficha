@@ -68,6 +68,11 @@ return [
         'wwwRoot' => WWW_ROOT,
         //'baseUrl' => env('SCRIPT_NAME'),
         'fullBaseUrl' => env('APP_FULL_BASE_URL', false),
+        /*
+         * Hosts extras aceitos pelo HostHeaderMiddleware (separados por vírgula),
+         * além do host de fullBaseUrl. Comparação exata, sem curingas.
+         */
+        'allowedHosts' => env('APP_ALLOWED_HOSTS', ''),
         'imageBaseUrl' => 'img/',
         'cssBaseUrl' => 'css/',
         'jsBaseUrl' => 'js/',
