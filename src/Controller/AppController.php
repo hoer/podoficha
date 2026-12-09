@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Model\Entity\User;
 use Cake\Controller\Controller;
 use Cake\Event\EventInterface;
 
@@ -46,7 +47,7 @@ class AppController extends Controller
     /**
      * Usuário logado recarregado do banco pelo TenantMiddleware.
      */
-    protected function currentUser(): ?\App\Model\Entity\User
+    protected function currentUser(): ?User
     {
         return $this->request->getAttribute('currentUser');
     }
@@ -54,7 +55,7 @@ class AppController extends Controller
     /**
      * Para onde cada perfil vai depois do login.
      */
-    protected function homeFor(?\App\Model\Entity\User $user): string
+    protected function homeFor(?User $user): string
     {
         if ($user === null) {
             return '/';

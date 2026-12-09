@@ -10,6 +10,8 @@
  * @var int $total
  */
 $this->assign('title', $step['title'] . ' · Ficha');
+// Tela de foco: esconde o menu de baixo no celular
+$this->assign('focusMode', '1');
 $answers = $anamnesis->answers ?? [];
 $isLast = $number >= $total;
 ?>
@@ -40,7 +42,7 @@ $isLast = $number >= $total;
         <?php endforeach; ?>
     </div>
 
-    <div class="no-print sticky bottom-24 z-20 mt-8 grid grid-cols-[auto_1fr] gap-3 rounded-3xl bg-slate-50/90 py-2 backdrop-blur md:bottom-4">
+    <div class="no-print sticky bottom-2 z-20 mt-8 grid grid-cols-[auto_1fr] gap-3 rounded-3xl bg-slate-50/90 py-2 backdrop-blur md:bottom-4">
         <?php if ($number > 1) : ?>
             <button type="submit" name="go" value="back" class="btn-secondary btn-xl"><?= $this->element('icon', ['name' => 'back', 'class' => 'w-7 h-7']) ?><span class="hidden sm:inline">Voltar</span></button>
         <?php else : ?>

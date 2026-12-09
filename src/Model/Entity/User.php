@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Entity;
 
+use ArrayAccess;
 use Authentication\IdentityInterface;
 use Authentication\PasswordHasher\DefaultPasswordHasher;
 use Cake\ORM\Entity;
@@ -48,7 +49,7 @@ class User extends Entity implements IdentityInterface
         return $this->id;
     }
 
-    public function getOriginalData(): \ArrayAccess|array
+    public function getOriginalData(): ArrayAccess|array
     {
         return $this;
     }

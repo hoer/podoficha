@@ -4,6 +4,9 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Utility\Cpf;
+use ArrayObject;
+use Cake\Event\EventInterface;
+use Cake\I18n\Date;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -28,7 +31,7 @@ class ClientsTable extends Table
         $this->hasMany('Consents', ['dependent' => true, 'cascadeCallbacks' => true, 'sort' => ['Consents.signed_at' => 'DESC']]);
     }
 
-    public function beforeMarshal(\Cake\Event\EventInterface $event, \ArrayObject $data): void
+    public function beforeMarshal(EventInterface $event, ArrayObject $data): void
     {
         foreach (['name', 'phone', 'cpf', 'address', 'notes'] as $f) {
             if (isset($data[$f]) && is_string($data[$f])) {
@@ -80,7 +83,7 @@ class ClientsTable extends Table
             ->date('birth_date', ['ymd'], 'Data inválida.')
             ->allowEmptyDate('birth_date')
             ->add('birth_date', 'past', [
-                'rule' => fn($v) => (new \Cake\I18n\Date($v)) <= \Cake\I18n\Date::today(),
+                'rule' => fn($v) => (new Date($v)) <= Date::today(),
                 'message' => 'A data de nascimento não pode ser no futuro.',
             ])
             ->allowEmptyString('cpf')

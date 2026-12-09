@@ -8,6 +8,7 @@
  * @var string $termText
  */
 $this->assign('title', 'Termo de consentimento');
+$this->assign('focusMode', '1');
 ?>
 <a href="<?= $this->Url->build('/anamnese/clientes/' . $client->id) ?>" class="mb-3 inline-flex items-center gap-1 text-lg font-semibold text-brand-700"><?= $this->element('icon', ['name' => 'back']) ?> <?= h($client->name) ?></a>
 <h1 class="mb-2 text-3xl font-bold">Termo de consentimento</h1>

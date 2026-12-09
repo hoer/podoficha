@@ -20,7 +20,7 @@ $dateValue = $appointment->date instanceof \Cake\I18n\Date ? $appointment->date-
         <p class="help -mt-1 mb-3">Toque em um ou mais.</p>
         <div class="flex flex-wrap gap-2">
             <?php foreach ($procedures as $p) : ?>
-                <label class="choice"><input type="checkbox" name="procedures[]" value="<?= h($p) ?>" <?= in_array($p, $current, true) ? 'checked' : '' ?>><span class="text-base! min-h-12! text-left"><?= h($p) ?></span></label>
+                <label class="choice"><input type="checkbox" name="procedures[]" value="<?= h($p) ?>" <?= in_array($p, $current, true) ? 'checked' : '' ?>><span class="text-base! min-h-12! py-2! text-left"><?= h($p) ?></span></label>
             <?php endforeach; ?>
         </div>
         <label for="procedure-other" class="field-label mt-4 text-base">Outro procedimento</label>

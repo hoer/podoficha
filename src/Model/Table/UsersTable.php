@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use ArrayObject;
+use Cake\Event\EventInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -38,7 +40,7 @@ class UsersTable extends Table
             ]);
     }
 
-    public function beforeMarshal(\Cake\Event\EventInterface $event, \ArrayObject $data): void
+    public function beforeMarshal(EventInterface $event, ArrayObject $data): void
     {
         if (isset($data['email'])) {
             $data['email'] = mb_strtolower(trim((string)$data['email']));

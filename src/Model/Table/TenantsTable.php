@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use ArrayObject;
+use Cake\Event\EventInterface;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Utility\Text;
@@ -23,7 +25,7 @@ class TenantsTable extends Table
         $this->hasMany('Clients');
     }
 
-    public function beforeMarshal(\Cake\Event\EventInterface $event, \ArrayObject $data): void
+    public function beforeMarshal(EventInterface $event, ArrayObject $data): void
     {
         if (empty($data['slug']) && !empty($data['name'])) {
             $data['slug'] = strtolower(Text::slug((string)$data['name']));

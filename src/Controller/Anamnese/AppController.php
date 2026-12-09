@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller\Anamnese;
 
 use App\Controller\AppController as BaseController;
+use App\Model\Entity\Client;
 use App\Tenant\TenantContext;
 use Cake\Event\EventInterface;
 
@@ -36,7 +37,7 @@ class AppController extends BaseController
     /**
      * Busca um cliente do tenant atual (404 se for de outro consultório).
      */
-    protected function getClient(int|string $id): \App\Model\Entity\Client
+    protected function getClient(int|string $id): Client
     {
         return $this->fetchTable('Clients')->get((int)$id);
     }

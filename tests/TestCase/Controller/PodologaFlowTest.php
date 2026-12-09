@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Test\TestCase\Controller;
 
+use App\Anamnesis\Template;
+use App\Storage\PrivateStorage;
 use App\Tenant\TenantContext;
 
 /**
@@ -51,7 +53,7 @@ class PodologaFlowTest extends AppIntegrationTestCase
         $this->post('/anamnese/fichas/' . $a->id . '/etapa/2', ['diabetes' => 'sim', 'diabetes_detalhe' => 'Tipo 2', 'go' => 'next']);
         $this->assertRedirect('/anamnese/fichas/' . $a->id . '/etapa/3');
 
-        $last = \App\Anamnesis\Template::count();
+        $last = Template::count();
         $this->post('/anamnese/fichas/' . $a->id . '/etapa/' . $last, ['observacoes' => 'ok', 'go' => 'finish']);
         $this->assertRedirect('/anamnese/fichas/' . $a->id);
 
@@ -103,7 +105,7 @@ class PodologaFlowTest extends AppIntegrationTestCase
         $this->get('/anamnese/termos/' . $c->id . '/assinatura');
         $this->assertResponseOk();
         $this->assertContentType('image/png');
-        \App\Storage\PrivateStorage::delete(1, 'signatures', $c->signature_file);
+        PrivateStorage::delete(1, 'signatures', $c->signature_file);
     }
 
     private function pngDataUrl(): string

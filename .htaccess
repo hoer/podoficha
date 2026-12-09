@@ -1,8 +1,11 @@
-# Uncomment the following to prevent the httpoxy vulnerability
-# See: https://httpoxy.org/
-#<IfModule mod_headers.c>
-#    RequestHeader unset Proxy
-#</IfModule>
+# Podoficha — tudo é redirecionado para a pasta webroot/.
+# Assim config/, src/, storage/ (fotos), vendor/ etc. nunca ficam acessíveis pela web.
+Options -Indexes
+
+# Proteção contra httpoxy (https://httpoxy.org/)
+<IfModule mod_headers.c>
+    RequestHeader unset Proxy
+</IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine on

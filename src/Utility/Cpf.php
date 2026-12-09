@@ -19,9 +19,9 @@ class Cpf
         for ($t = 9; $t < 11; $t++) {
             $d = 0;
             for ($i = 0; $i < $t; $i++) {
-                $d += (int)$c[$i] * (($t + 1) - $i);
+                $d += (int)$c[$i] * ($t + 1 - $i);
             }
-            $d = ((10 * $d) % 11) % 10;
+            $d = (10 * $d) % 11 % 10;
             if ((int)$c[$t] !== $d) {
                 return false;
             }

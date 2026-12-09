@@ -297,7 +297,7 @@ class Template
                     case 'choice':
                     case 'text':
                     case 'textarea':
-                        $rows[] = ['label' => $field['label'], 'value' => ($v === null || $v === '') ? '—' : (string)$v, 'positive' => false];
+                        $rows[] = ['label' => $field['label'], 'value' => $v === null || $v === '' ? '—' : (string)$v, 'positive' => false];
                         break;
                     case 'multi':
                         $rows[] = ['label' => $field['label'], 'value' => $v ? implode(', ', (array)$v) : '—', 'positive' => false];

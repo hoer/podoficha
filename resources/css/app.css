@@ -30,6 +30,8 @@
   @media (min-width: 768px) { html { font-size: 18px; } }
   body { @apply bg-slate-50 text-slate-900 antialiased; }
   :focus-visible { @apply outline-none ring-4 ring-brand-300; }
+  /* Itens de grid nunca estouram a largura da tela (textos longos com truncate) */
+  .grid > * { min-width: 0; }
 }
 
 /* Componentes reutilizáveis */

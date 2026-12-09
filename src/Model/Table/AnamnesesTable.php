@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Entity\Anamnesis;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -17,7 +18,7 @@ class AnamnesesTable extends Table
     {
         parent::initialize($config);
         $this->setTable('anamneses');
-        $this->setEntityClass(\App\Model\Entity\Anamnesis::class);
+        $this->setEntityClass(Anamnesis::class);
         $this->addBehavior('Timestamp');
         $this->addBehavior('TenantScope');
         $this->belongsTo('Clients', ['joinType' => 'INNER']);

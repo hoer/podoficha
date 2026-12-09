@@ -18,7 +18,8 @@ $nav = [
 <head>
     <?= $this->element('head') ?>
 </head>
-<body class="min-h-screen pb-28 md:pb-10">
+<?php $focusMode = (bool)$this->fetch('focusMode'); ?>
+<body class="min-h-screen <?= $focusMode ? 'pb-6' : 'pb-28' ?> md:pb-10">
     <header class="no-print sticky top-0 z-30 bg-brand-700 text-white shadow">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
             <a href="<?= $this->Url->build('/anamnese') ?>" class="flex items-center gap-3 min-w-0">
@@ -50,6 +51,7 @@ $nav = [
         <?= $this->fetch('content') ?>
     </main>
 
+    <?php if (!$focusMode) : ?>
     <nav class="no-print fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden" aria-label="Menu" style="padding-bottom: env(safe-area-inset-bottom)">
         <div class="grid grid-cols-4">
             <?php foreach ($nav as $item) : ?>
@@ -64,6 +66,7 @@ $nav = [
             <?php endforeach; ?>
         </div>
     </nav>
+    <?php endif; ?>
     <?= $this->Html->script('app.js?v=' . (is_file(WWW_ROOT . 'js/app.js') ? filemtime(WWW_ROOT . 'js/app.js') : '1')) ?>
     <?= $this->fetch('script') ?>
 </body>

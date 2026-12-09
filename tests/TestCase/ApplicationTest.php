@@ -18,6 +18,8 @@ namespace App\Test\TestCase;
 
 use App\Application;
 use App\Middleware\HostHeaderMiddleware;
+use App\Middleware\TenantMiddleware;
+use Authentication\Middleware\AuthenticationMiddleware;
 use Cake\Core\Configure;
 use Cake\Error\Middleware\ErrorHandlerMiddleware;
 use Cake\Http\MiddlewareQueue;
@@ -25,6 +27,7 @@ use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
+use function Cake\Core\env;
 
 /**
  * ApplicationTest class
@@ -48,6 +51,7 @@ class ApplicationTest extends TestCase
         $this->assertTrue($plugins->has('Bake'), 'plugins has Bake?');
         $this->assertFalse($plugins->has('DebugKit'), 'plugins has DebugKit?');
         $this->assertTrue($plugins->has('Migrations'), 'plugins has Migrations?');
+        $this->assertTrue($plugins->has('Authentication'), 'plugins has Authentication?');
     }
 
     /**
@@ -57,6 +61,9 @@ class ApplicationTest extends TestCase
      */
     public function testBootstrapInDebug()
     {
+        if (!filter_var(env('DEBUG_KIT', true), FILTER_VALIDATE_BOOLEAN)) {
+            $this->markTestSkipped('DebugKit desligado por DEBUG_KIT=false no .env');
+        }
         Configure::write('debug', true);
         $app = new Application(dirname(__DIR__, 2) . '/config');
         $app->bootstrap();
@@ -85,8 +92,8 @@ class ApplicationTest extends TestCase
         $middleware->seek(4);
         $this->assertInstanceOf(RoutingMiddleware::class, $middleware->current());
         $middleware->seek(7);
-        $this->assertInstanceOf(\Authentication\Middleware\AuthenticationMiddleware::class, $middleware->current());
+        $this->assertInstanceOf(AuthenticationMiddleware::class, $middleware->current());
         $middleware->seek(8);
-        $this->assertInstanceOf(\App\Middleware\TenantMiddleware::class, $middleware->current());
+        $this->assertInstanceOf(TenantMiddleware::class, $middleware->current());
     }
 }

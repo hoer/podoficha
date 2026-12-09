@@ -5,6 +5,7 @@ namespace App\Controller\Anamnese;
 
 use App\Model\Table\AppointmentsTable;
 use App\Storage\PrivateStorage;
+use App\Tenant\TenantContext;
 use Cake\Http\Response;
 use Cake\I18n\Date;
 use RuntimeException;
@@ -103,7 +104,7 @@ class AppointmentsController extends AppController
                 continue;
             }
             try {
-                $stored = PrivateStorage::storePhoto((int)\App\Tenant\TenantContext::get(), $file);
+                $stored = PrivateStorage::storePhoto((int)TenantContext::get(), $file);
             } catch (RuntimeException $e) {
                 $this->Flash->error($e->getMessage());
                 continue;
