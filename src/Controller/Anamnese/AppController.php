@@ -6,31 +6,31 @@ namespace App\Controller\Anamnese;
 use App\Controller\AppController as BaseController;
 use App\Tenant\TenantContext;
 use Cake\Event\EventInterface;
-use Cake\Http\Response;
 
 /**
  * Base do painel da podóloga (/anamnese). Tudo aqui é filtrado pelo tenant.
  */
 class AppController extends BaseController
 {
-    public function beforeFilter(EventInterface $event): ?Response
+    public function beforeFilter(EventInterface $event): void
     {
-        $response = parent::beforeFilter($event);
-        if ($response !== null) {
-            return $response;
+        parent::beforeFilter($event);
+        if ($event->isStopped()) {
+            return;
         }
         $user = $this->currentUser();
         if ($user === null) {
-            return $this->redirect('/');
+            $this->stopWithRedirect($event, '/');
+
+            return;
         }
         if ($user->role !== 'podologa' || !TenantContext::has()) {
             $this->Flash->error('Essa área é das podólogas. Use o painel administrativo.');
+            $this->stopWithRedirect($event, '/dashboard');
 
-            return $this->redirect('/dashboard');
+            return;
         }
         $this->set('tenant', $user->tenant);
-
-        return null;
     }
 
     /**

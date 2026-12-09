@@ -5,7 +5,6 @@ namespace App\Controller;
 
 use Cake\Controller\Controller;
 use Cake\Event\EventInterface;
-use Cake\Http\Response;
 
 /**
  * Controller base.
@@ -21,19 +20,27 @@ class AppController extends Controller
         $this->loadComponent('Authentication.Authentication');
     }
 
-    public function beforeFilter(EventInterface $event): ?Response
+    public function beforeFilter(EventInterface $event): void
     {
         parent::beforeFilter($event);
 
         if ($this->request->getAttribute('accountBlocked')) {
             $this->Authentication->logout();
             $this->Flash->error('Seu acesso está desativado. Fale com o suporte do Podoficha.');
+            $this->stopWithRedirect($event, '/');
 
-            return $this->redirect('/');
+            return;
         }
         $this->set('currentUser', $this->currentUser());
+    }
 
-        return null;
+    /**
+     * Interrompe a requisição no beforeFilter com um redirecionamento.
+     */
+    protected function stopWithRedirect(EventInterface $event, string|array $url): void
+    {
+        $event->setResult($this->redirect($url));
+        $event->stopPropagation();
     }
 
     /**

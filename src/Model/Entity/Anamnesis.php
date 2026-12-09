@@ -21,6 +21,21 @@ class Anamnesis extends Entity
         'template' => true,
     ];
 
+    /**
+     * Garante que as respostas sempre sejam um array.
+     *
+     * @param mixed $value Valor bruto
+     * @return array<string, mixed>
+     */
+    protected function _getAnswers(mixed $value): array
+    {
+        if (is_string($value)) {
+            $value = json_decode($value, true);
+        }
+
+        return is_array($value) ? $value : [];
+    }
+
     public function answer(string $name, mixed $default = null): mixed
     {
         $answers = $this->answers ?? [];

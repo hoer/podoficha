@@ -52,8 +52,8 @@ class ClientsTable extends Table
         $or = ['Clients.name LIKE' => '%' . str_replace(['%', '_'], ['\%', '\_'], $q) . '%'];
         $digits = preg_replace('/\D+/', '', $q);
         if ($digits !== '' && strlen($digits) >= 3) {
-            $or[] = $query->newExpr()->like(
-                $query->newExpr("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Clients.phone, '(', ''), ')', ''), '-', ''), ' ', ''), '+', '')"),
+            $or[] = $query->expr()->like(
+                $query->expr("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Clients.phone, '(', ''), ')', ''), '-', ''), ' ', ''), '+', '')"),
                 '%' . $digits . '%',
                 'string',
             );

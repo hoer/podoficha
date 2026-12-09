@@ -34,7 +34,8 @@ class UsersController extends AppController
         if ($this->request->is('post')) {
             $data = $this->request->getData();
             $user = $usersTable->patchEntity($user, $data);
-            $role = ($data['role'] ?? 'podologa') === 'admin' ? 'admin' : 'podologa';
+            // Pelo consultório só se cria podóloga; super admin só pela tela geral de usuários.
+            $role = $tenant === null && ($data['role'] ?? 'podologa') === 'admin' ? 'admin' : 'podologa';
             $user->role = $role;
             $user->tenant_id = $role === 'admin' ? null : ($tenant?->id ?? ((int)($data['tenant_id'] ?? 0) ?: null));
             if ($usersTable->save($user)) {

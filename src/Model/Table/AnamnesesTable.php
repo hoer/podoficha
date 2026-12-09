@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\Database\Schema\TableSchemaInterface;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -24,14 +23,8 @@ class AnamnesesTable extends Table
         $this->belongsTo('Clients', ['joinType' => 'INNER']);
         $this->belongsTo('Users');
         $this->hasMany('Photos', ['foreignKey' => 'anamnesis_id', 'dependent' => false]);
-    }
-
-    public function getSchema(): TableSchemaInterface
-    {
-        $schema = parent::getSchema();
-        $schema->setColumnType('answers', 'json');
-
-        return $schema;
+        // Respostas da ficha em JSON
+        $this->getSchema()->setColumnType('answers', 'json');
     }
 
     public function validationDefault(Validator $validator): Validator

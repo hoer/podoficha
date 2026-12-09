@@ -39,11 +39,10 @@ class ErrorController extends AppController
      * beforeFilter callback.
      *
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event.
-     * @return \Cake\Http\Response|null
+     * @return void
      */
-    public function beforeFilter(EventInterface $event): ?\Cake\Http\Response
+    public function beforeFilter(EventInterface $event): void
     {
-        return null;
     }
 
     /**

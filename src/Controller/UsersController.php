@@ -12,11 +12,10 @@ use Cake\I18n\DateTime;
  */
 class UsersController extends AppController
 {
-    public function beforeFilter(EventInterface $event): ?Response
+    public function beforeFilter(EventInterface $event): void
     {
         $this->Authentication->allowUnauthenticated(['login', 'logout']);
-
-        return parent::beforeFilter($event);
+        parent::beforeFilter($event);
     }
 
     public function login(): ?Response

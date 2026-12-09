@@ -58,8 +58,7 @@ class AnamnesesController extends AppController
             // Mantém o cliente no topo da lista de "recentes".
             $clients = $this->fetchTable('Clients');
             $client = $clients->get($anamnesis->client_id);
-            $client->setDirty('modified', true);
-            $clients->touch($client);
+            $clients->getBehavior('Timestamp')->touch($client);
             $clients->save($client);
 
             if ($go === 'back' && $number > 1) {

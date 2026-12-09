@@ -5,30 +5,30 @@ namespace App\Controller\Admin;
 
 use App\Controller\AppController as BaseController;
 use Cake\Event\EventInterface;
-use Cake\Http\Response;
 
 /**
  * Base do painel do super admin (/dashboard).
  */
 class AppController extends BaseController
 {
-    public function beforeFilter(EventInterface $event): ?Response
+    public function beforeFilter(EventInterface $event): void
     {
-        $response = parent::beforeFilter($event);
-        if ($response !== null) {
-            return $response;
+        parent::beforeFilter($event);
+        if ($event->isStopped()) {
+            return;
         }
         $user = $this->currentUser();
         if ($user === null) {
-            return $this->redirect('/');
+            $this->stopWithRedirect($event, '/');
+
+            return;
         }
         if ($user->role !== 'admin') {
             $this->Flash->error('Você não tem acesso a essa área.');
+            $this->stopWithRedirect($event, '/anamnese');
 
-            return $this->redirect('/anamnese');
+            return;
         }
         $this->viewBuilder()->setLayout('admin');
-
-        return null;
     }
 }
