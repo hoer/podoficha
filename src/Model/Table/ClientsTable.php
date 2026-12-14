@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Utility\Address;
 use App\Utility\Cpf;
 use ArrayObject;
 use Cake\Event\EventInterface;
@@ -40,6 +41,27 @@ class ClientsTable extends Table
         }
         if (!empty($data['cpf'])) {
             $data['cpf'] = Cpf::format((string)$data['cpf']);
+        }
+        // Endereço em campos separados (formulário com busca por CEP).
+        // Sem JavaScript os campos chegam soltos; com JavaScript chega também
+        // o campo "address" já montado. Nos dois casos o servidor monta o texto.
+        $parts = [];
+        foreach (Address::FIELDS as $f) {
+            $k = 'address_' . $f;
+            if ($data->offsetExists($k)) {
+                $parts[$f] = is_string($data[$k]) ? trim($data[$k]) : '';
+                unset($data[$k]);
+            }
+        }
+        if ($parts) {
+            if (isset($parts['cep'])) {
+                $parts['cep'] = Address::formatCep($parts['cep']);
+            }
+            if (isset($parts['uf'])) {
+                $parts['uf'] = strtoupper($parts['uf']);
+            }
+            $data['address'] = Address::compose($parts);
+            $data['_address_cep_invalid'] = !empty($parts['cep']) && !preg_match('/^\d{5}-\d{3}$/', $parts['cep']);
         }
     }
 
@@ -91,6 +113,10 @@ class ClientsTable extends Table
             ->scalar('address')
             ->maxLength('address', 255)
             ->allowEmptyString('address')
+            ->add('address', 'cep', [
+                'rule' => fn($v, $context) => empty($context['data']['_address_cep_invalid']),
+                'message' => 'CEP incompleto. Use 8 números, ex.: 01001-000.',
+            ])
             ->scalar('notes')
             ->allowEmptyString('notes');
     }

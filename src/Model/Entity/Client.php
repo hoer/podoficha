@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Entity;
 
+use App\Utility\Address;
 use Cake\I18n\Date;
 use Cake\ORM\Entity;
 
@@ -23,6 +24,34 @@ class Client extends Entity
         'address' => true,
         'notes' => true,
     ];
+
+    /**
+     * Partes do endereço (cep, logradouro, numero, complemento, bairro, cidade, uf).
+     *
+     * @return array<string, string>
+     */
+    protected function _getAddressParts(): array
+    {
+        return Address::parse($this->address ?? null);
+    }
+
+    /**
+     * Endereço com o CEP no formato 00000-000, para exibir.
+     */
+    protected function _getAddressDisplay(): string
+    {
+        $s = trim((string)($this->address ?? ''));
+
+        $parts = Address::parse($s);
+        if ($parts['cep'] !== '') {
+            // Endereço montado pelo formulário: troca os " - " por " · " na exibição.
+            $s = Address::compose($parts);
+            $s = str_replace(' - ', ' · ', $s);
+        }
+
+        return (string)preg_replace('/\bCEP\s*(\d{5})-?(\d{3})\b/', "CEP\u{00A0}$1\u{2011}$2", $s);
+        return $s;
+    }
 
     protected function _getAge(): ?int
     {

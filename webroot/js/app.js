@@ -158,4 +158,94 @@
   document.querySelectorAll('[data-autosubmit]').forEach(function (el) {
     el.addEventListener('change', function () { el.form && el.form.submit(); });
   });
+
+  // Endereço do cliente: CEP primeiro, busca automática no ViaCEP
+  function maskCep(v) {
+    var d = v.replace(/\D/g, '').slice(0, 8);
+    return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+  }
+  document.querySelectorAll('[data-address]').forEach(function (box) {
+    var cep = box.querySelector('[data-address-cep]');
+    var status = box.querySelector('[data-address-status]');
+    var full = box.querySelector('[data-address-full]');
+    var form = box.closest('form');
+    if (!cep) return;
+    var fields = {};
+    box.querySelectorAll('[data-address-field]').forEach(function (el) { fields[el.dataset.addressField] = el; });
+    var lastCep = cep.value.replace(/\D/g, '').length === 8 ? cep.value.replace(/\D/g, '') : '';
+    var seq = 0, controller = null;
+
+    function show(msg, kind) {
+      if (!status) return;
+      status.hidden = !msg;
+      status.textContent = msg || '';
+      status.className = 'mt-2 text-base font-medium ' + (kind === 'error' ? 'text-red-700' : kind === 'ok' ? 'text-brand-700' : 'text-slate-600');
+    }
+    function val(name) { return fields[name] ? fields[name].value.trim() : ''; }
+    // Mesmo formato montado pelo servidor (App\Utility\Address::compose)
+    function compose() {
+      var rua = [val('logradouro'), val('numero'), val('complemento')].filter(Boolean).join(', ');
+      var cidade = val('cidade'), uf = val('uf').toUpperCase();
+      var cidadeUf = cidade + (uf ? (cidade ? '/' : '') + uf : '');
+      var d = cep.value.replace(/\D/g, '');
+      var c = d.length === 8 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+      return [rua, val('bairro'), cidadeUf, c ? 'CEP ' + c : ''].filter(Boolean).join(' - ');
+    }
+    function lookup(d) {
+      var my = ++seq;
+      if (controller) controller.abort();
+      controller = window.AbortController ? new AbortController() : null;
+      var timeout = setTimeout(function () { if (controller) controller.abort(); }, 8000);
+      show('Buscando endereço...', 'info');
+      fetch('https://viacep.com.br/ws/' + d + '/json/', { signal: controller ? controller.signal : undefined, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (data) {
+          if (my !== seq) return;
+          if (!data || data.erro) {
+            show('CEP não encontrado. Confira o número ou preencha o endereço manualmente.', 'error');
+            return;
+          }
+          if (fields.logradouro) fields.logradouro.value = data.logradouro || '';
+          if (fields.bairro) fields.bairro.value = data.bairro || '';
+          if (fields.cidade) fields.cidade.value = data.localidade || '';
+          if (fields.uf) fields.uf.value = data.uf || '';
+          if (!data.logradouro && fields.logradouro) {
+            show('CEP encontrado. Digite o nome da rua e o número.', 'ok');
+            fields.logradouro.focus();
+          } else {
+            show('Endereço encontrado ✓  Agora é só colocar o número.', 'ok');
+            if (fields.numero) fields.numero.focus();
+          }
+        })
+        .catch(function () {
+          if (my !== seq) return;
+          show('Não foi possível buscar o CEP agora. Você pode preencher o endereço manualmente.', 'error');
+        })
+        .then(function () { clearTimeout(timeout); });
+    }
+    function check() {
+      var d = cep.value.replace(/\D/g, '');
+      if (d.length !== 8) {
+        if (d.length === 0) show('', '');
+        lastCep = '';
+        return;
+      }
+      if (d === lastCep) return;
+      lastCep = d;
+      lookup(d);
+    }
+    cep.value = maskCep(cep.value);
+    cep.addEventListener('input', function () {
+      cep.value = maskCep(cep.value);
+      if (cep.value.replace(/\D/g, '').length === 8) check();
+      else if (status) show('', '');
+    });
+    cep.addEventListener('blur', function () {
+      var d = cep.value.replace(/\D/g, '');
+      if (d.length > 0 && d.length < 8) show('CEP incompleto. São 8 números, ex.: 01001-000.', 'error');
+    });
+    if (form && full) {
+      form.addEventListener('submit', function () { full.value = compose(); });
+    }
+  });
 })();

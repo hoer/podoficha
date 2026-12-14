@@ -29,7 +29,9 @@ $base = '/anamnese/clientes/' . $client->id;
                 <?php if ($client->age !== null) : ?><?= $client->age ?> anos (<?= $this->Fmt->date($client->birth_date) ?>)<?php else : ?>Data de nascimento não informada<?php endif; ?>
             </p>
             <?php if ($client->cpf) : ?><p class="text-base text-slate-500">CPF <?= h($client->cpf) ?></p><?php endif; ?>
-            <?php if ($client->address) : ?><p class="text-base text-slate-500"><?= h($client->address) ?></p><?php endif; ?>
+            <?php if ($client->address) : ?>
+                <p class="mt-1 flex items-start gap-1 text-base text-slate-500"><?= $this->element('icon', ['name' => 'pin', 'class' => 'mt-1 w-4 h-4 shrink-0']) ?><span><?= h($client->address_display) ?></span></p>
+            <?php endif; ?>
         </div>
         <a href="<?= $this->Url->build($base . '/editar') ?>" class="btn-ghost btn-sm" aria-label="Editar dados"><?= $this->element('icon', ['name' => 'pen', 'class' => 'w-5 h-5']) ?><span class="hidden sm:inline">Editar</span></a>
     </div>

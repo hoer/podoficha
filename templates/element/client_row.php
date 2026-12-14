@@ -14,6 +14,9 @@
             <?= $client->phone ? h($this->Fmt->phone($client->phone)) : 'Sem telefone' ?>
             <?php if ($client->age !== null) : ?> · <?= $client->age ?> anos<?php endif; ?>
         </span>
+        <?php if ($client->address) : ?>
+            <span class="mt-0.5 flex items-start gap-1 text-base text-slate-500"><?= $this->element('icon', ['name' => 'pin', 'class' => 'mt-1 w-4 h-4 shrink-0']) ?><span class="line-clamp-2"><?= h($client->address_display) ?></span></span>
+        <?php endif; ?>
     </span>
     <?= $this->element('icon', ['name' => 'next', 'class' => 'w-7 h-7 text-slate-400']) ?>
 </a>

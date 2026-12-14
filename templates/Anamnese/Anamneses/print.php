@@ -28,7 +28,7 @@ $this->assign('title', 'Ficha - ' . $client->name);
     <p><span class="text-slate-500">Nascimento:</span> <?= $client->birth_date ? $this->Fmt->date($client->birth_date) . ' (' . $client->age . ' anos)' : '—' ?></p>
     <p><span class="text-slate-500">Telefone:</span> <?= h($this->Fmt->phone($client->phone)) ?: '—' ?></p>
     <p><span class="text-slate-500">CPF:</span> <?= h($client->cpf) ?: '—' ?></p>
-    <p class="col-span-2"><span class="text-slate-500">Endereço:</span> <?= h($client->address) ?: '—' ?></p>
+    <p class="col-span-2"><span class="text-slate-500">Endereço:</span> <?= h($client->address_display) ?: '—' ?></p>
 </section>
 
 <?php if ($alerts) : ?>
